@@ -1,7 +1,7 @@
 # Requirements
 * Java 1.8 or later
 * Maven 3.0+
-* Kafka 0.10.2
+* Kafka 0.10.2(https://kafka.apache.org/0102/documentation.html)
 
 # Download
 Download and unzip the source repository for this guide, or clone it using Git: git clone https://github.com/Seunghoon-Oh/chatting-kafka.git
