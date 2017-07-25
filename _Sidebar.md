@@ -1,3 +1,3 @@
-- [About](https://github.com/Seunghoon-Oh/chatting-kafka/wiki/Home)
+- [About](https://github.com/Seunghoon-Oh/chatting-kafka/wiki/About)
 - [Installation](https://github.com/Seunghoon-Oh/chatting-kafka/wiki/Installation)
 - [How It Works](https://github.com/Seunghoon-Oh/chatting-kafka/wiki/How-it-Works)
