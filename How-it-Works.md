@@ -5,15 +5,14 @@
 * [Apache Kafka 0.10.2](https://kafka.apache.org/0102/documentation.html)
 * [Zookeeper 3.4.10](http://zookeeper.apache.org/doc/r3.4.10)
 
-
 # Architecture 
 * The following image shows what happens when you make a request to a service.
-
 
 ![Architecture ](http://postfiles9.naver.net/MjAxNzA3MjZfMjg0/MDAxNTAxMDUxODMxMTU1.EDx49pwHRg6Urtd8wfLkX8RNJWzYBtFOBXHGbHYxVA4g.6rut2beS7ilE9UcUS2-gKO7UxIltehlua0xafNALhHwg.JPEG.jjiinn45/11.JPG?type=w3 "Architecture ")
 
 # WebSocket Communication
 ![WebSocket Communication]
+(http://postfiles9.naver.net/MjAxNzA3MjZfMjg0/MDAxNTAxMDUxODMxMTU1.EDx49pwHRg6Urtd8wfLkX8RNJWzYBtFOBXHGbHYxVA4g.6rut2beS7ilE9UcUS2-gKO7UxIltehlua0xafNALhHwg.JPEG.jjiinn45/11.JPG?type=w3 "Architecture ")
 (http://postfiles14.naver.net/MjAxNzA3MjZfMTMg/MDAxNTAxMDUyMzM0MzUx.Px_KJtk3jidntEW2T_4qDlKhfX4LkA5UnYNYzH2LCMcg.ch3bP16zv9c7WGPVP674kBSJzPGKcB7iDh3YLfXxj50g.JPEG.jjiinn45/12.JPG?type=w3 "WebSocket Communication")
 
 # Work Flow
