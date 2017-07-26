@@ -23,7 +23,7 @@
 
 
 # WebSocket Protocol
-WebSocket is a protocol which communicates between browser and web server. WebSocket works over TCP protocol. It opens a socket connection between browser and web server and start communication. WebSocket embeds sub protocol easily. In our example we are using STOMP over WebSocket .
+WebSocket is a protocol which communicates between browser and web server. WebSocket works over TCP protocol. It opens a socket connection between browser and web server and start communication. WebSocket embeds sub protocol easily. In this application we are using STOMP over WebSocket.
 
 # Message(STOMP)
 * The service will accept messages containing a name in a STOMP message whose body is a JSON object. If the message given is "Hi~ Bread!!, How are u?", then the message might look something like this:
