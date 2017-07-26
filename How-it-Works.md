@@ -7,6 +7,7 @@ Below software are being used to run this application.
 * [Apache Kafka 0.10.2](https://kafka.apache.org/0102/documentation.html)
 * [Zookeeper 3.4.10](http://zookeeper.apache.org/doc/r3.4.10)
 * [Maven](http://https://maven.apache.org)
+<br />
 
 # Architecture 
 * The following image shows what happens when you make a request to a service.
