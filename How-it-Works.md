@@ -12,6 +12,9 @@
 
 ![Architecture ](http://postfiles9.naver.net/MjAxNzA3MjZfMjg0/MDAxNTAxMDUxODMxMTU1.EDx49pwHRg6Urtd8wfLkX8RNJWzYBtFOBXHGbHYxVA4g.6rut2beS7ilE9UcUS2-gKO7UxIltehlua0xafNALhHwg.JPEG.jjiinn45/11.JPG?type=w3 "Architecture ")
 
+# WebSocket Communication
+(http://postfiles14.naver.net/MjAxNzA3MjZfMTMg/MDAxNTAxMDUyMzM0MzUx.Px_KJtk3jidntEW2T_4qDlKhfX4LkA5UnYNYzH2LCMcg.ch3bP16zv9c7WGPVP674kBSJzPGKcB7iDh3YLfXxj50g.JPEG.jjiinn45/12.JPG?type=w3 "WebSocket Communication")
+
 # Work Flow
 * The Websocket(STOMP message) is used between the web browser and the server in this application.
 * The server uses the kafka message queue.
