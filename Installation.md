@@ -7,7 +7,8 @@
 # Download
 Download and unzip the source repository for this guide, or clone it using Git: git clone https://github.com/Seunghoon-Oh/chatting-kafka.git
 
-# Dependencies(pom.xml)
+# Maven for Chatting Application
+Find the pom.xml for JAR dependency. 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
