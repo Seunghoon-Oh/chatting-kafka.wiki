@@ -53,10 +53,198 @@ STOMP is Streaming Text Oriented Messaging Protocol. A STOMP client communicates
 # Java Configuration to Support Spring Boot WebSocket
 This Application using one configuration class for WebSocket configuration.
 **WebSocketConfig.java**
+
+```java
+package chatting;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.messaging.simp.config.MessageBrokerRegistry;
+import org.springframework.web.socket.config.annotation.AbstractWebSocketMessageBrokerConfigurer;
+import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
+import org.springframework.web.socket.config.annotation.StompEndpointRegistry;
+
+@Configuration
+@EnableWebSocketMessageBroker
+public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
+
+    @Override
+    public void configureMessageBroker(MessageBrokerRegistry config) {
+        config.enableSimpleBroker("/topic");
+        config.setApplicationDestinationPrefixes("/app");
+    }
+
+    @Override
+    public void registerStompEndpoints(StompEndpointRegistry registry) {
+        registry.addEndpoint("/chatting").setAllowedOrigins("*").withSockJS();
+    }
+
+}
+```
 <br />
 
-## Web
-### index.html
+# @EnableWebSocketMessageBroker Annottaion
+EnableWebSocketMessageBroker has been introduced in Spring Boot. EnableWebSocketMessageBroker annotation enables a configuration class to support WebSocket. This annotation supports message broker.
+
+
+# AbstractWebSocketMessageBrokerConfigurer
+AbstractWebSocketMessageBrokerConfigurer has been introduced in Spring Boot. This class is extended by WebSocket Configuration class. We need to implement two methods of this class configureMessageBroker() and registerStompEndpoints().
+
+# MessageBrokerRegistry
+MessageBrokerRegistry has been introduced in Spring Boot. This class helps to register message broker. We can enable simple broker for topic conventionally. 
+```java
+ config.enableSimpleBroker("/topic");
+    config.setApplicationDestinationPrefixes("/app");
+```
+In this application, we have enabled topic broker. And we need to define an application destination name using which browser and server will communicate over WebSocket. Here we have defined *app*
+
+
+# StompEndpointRegistry
+StompEndpointRegistry has been introduced in Spring Boot. StompEndpointRegistry register an end point for the STOMP over WebSocket. Check the below code snippet.
+```java
+  registry.addEndpoint("/chatting").setAllowedOrigins("*").withSockJS();
+```
+StompEndpointRegistry adds end point for STOMP communication. And enables SockJS. In this way STOMP client will send the message via the URL **/app/chatting**
+
+
+# Controller class for WebSocket Comunication
+In this Spring Boot controller class, there is two method. One is *sendMessage()* which used to send message from kafka producer to kafka coonsumer and another method is *sendFile()* which used to send file message.
+
+**ChattingController.java**
+```java
+package chatting;
+
+import chatting.kafka.producer.Sender;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.SendTo;
+import org.springframework.stereotype.Controller;
+
+@Controller
+public class ChattingController {
+
+    @Autowired
+    private Sender sender;
+    private static String BOOT_TOPIC = "chatting";
+
+    @MessageMapping("/message")
+    public void sendMessage(ChattingMessage message) throws Exception {
+        Thread.sleep(1000); // simulated delay
+        sender.send(BOOT_TOPIC, message.getMessage() + "\\u0001" + message.getUser());
+    }
+
+    @MessageMapping("/file")
+    @SendTo("/topic/chatting")
+    public ChattingMessage sendFile(ChattingMessage message) throws Exception {
+        System.out.println(message.toString());
+      return new ChattingMessage(message.getFileName(), message.getRawData(), message.getUser());
+    }
+}
+```
+# @MessageMapping Annotation
+@MessageMapping annotation has been introduced in Spring Boot. The method annotated with @MessageMapping works for WebSocket protocol communication. This defines the URL mapping.
+
+# @SendTo Annotation
+@SendTo has been introduced in Spring Boot. Once the request has reached to server over WebSocket, a calculation or any business logic is performed on the data and result is prepared. Now we need the URL pattern where the result will be sent and for this task @SendTo comes into picture. @SendTo defines a URL pattern to send result.
+
+# Web Application Initializer Class
+Find the web application initializer class.
+**Application.java**
+```java
+package chatting;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class Application {
+    public static void main(String[] args) {
+        SpringApplication.run(Application.class, args);
+    }
+}
+```
+
+# Value Object to Communicate with JSON Data
+Find the class to get JSON data from request. 
+** ChattingMessage.java**
+```java
+package chatting;
+
+public class ChattingMessage {
+
+    private String message;
+    private String user;
+
+    public String getUser() {
+        return user;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public void setUser(String user) {
+        this.user = user;
+    }
+
+    public ChattingMessage(String message, String user) {
+        this.user = user;
+        this.message = message;
+    }
+
+    private String fileName;
+
+    private String rawData;
+
+    public String getFileName() {
+        return fileName;
+    }
+
+    public void setFileName(String fileName) {
+        this.fileName = fileName;
+    }
+
+    public String getRawData() {
+        return rawData;
+    }
+
+    public void setRawData(String rawData) {
+        this.rawData = rawData;
+    }
+
+    public ChattingMessage() {
+    }
+
+    public ChattingMessage(String fileName, String rawData, String user) {
+
+        this.fileName = fileName;
+        this.rawData = rawData;
+        this.user = user;
+    }
+
+    public ChattingMessage(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    @Override
+    public String toString() {
+        return "ChattingMessage{" +
+                "message='" + message + '\'' +
+                ", user='" + user + '\'' +
+                ", fileName='" + fileName + '\'' +
+                ", rawData=" + rawData +
+                '}';
+    }
+}
+```
+
+# An Interactive UI using WebSocket Communication
+UI is using two JS library sockjs.js and stomp.js. 
+**index.html**
+
 ```html
 <!DOCTYPE html>
 <html>
@@ -96,18 +284,17 @@ This Application using one configuration class for WebSocket configuration.
 </html>
 ```
 
-### index.js
-- Create a web socket and send and receive messages.
+**index.js**
 ```javascript
 var user;
 $(function(){
   user = prompt("Please enter your name.", "steve");
 
   if(user != "steve" && user != "bread"){
-	alert(user + " is an unauthorized user!!");
-	window.close();
+ alert(user + " is an unauthorized user!!");
+ window.close();
   }else{
-  	alert(user + "!! Wellcome!!");
+   alert(user + "!! Wellcome!!");
   }
 });
 
@@ -271,164 +458,6 @@ function showMessage2(user, fileName, rawData) {
 }
 ```
 
-## Server
-### ChattingController.java
-- When a message is received, a controller that sends a message to the kafka broker via the kafka producer.
-```java
-package chatting;
-
-import chatting.kafka.producer.Sender;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.messaging.handler.annotation.MessageMapping;
-import org.springframework.messaging.handler.annotation.SendTo;
-import org.springframework.stereotype.Controller;
-
-@Controller
-public class ChattingController {
-
-    @Autowired
-    private Sender sender;
-    private static String BOOT_TOPIC = "chatting";
-
-    @MessageMapping("/message")
-    public void sendMessage(ChattingMessage message) throws Exception {
-        Thread.sleep(1000); // simulated delay
-        sender.send(BOOT_TOPIC, message.getMessage() + "\\u0001" + message.getUser());
-    }
-
-    @MessageMapping("/file")
-    @SendTo("/topic/chatting")
-    public ChattingMessage sendFile(ChattingMessage message) throws Exception {
-      return new ChattingMessage(message.getFileName(), message.getRawData(), message.getUser());
-    }
-}
-```
-
-
-### ChattingMessage.java
-```java
-package chatting;
-
-public class ChattingMessage {
-
-    private String message;
-    private String user;
-
-    public String getUser() {
-        return user;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-
-    public void setUser(String user) {
-        this.user = user;
-    }
-
-    public ChattingMessage(String message, String user) {
-        this.user = user;
-        this.message = message;
-    }
-
-    private String fileName;
-    private byte[] rawData;
-
-    public String getFileName() {
-        return fileName;
-    }
-
-    public void setFileName(String fileName) {
-        this.fileName = fileName;
-    }
-
-    public byte[] getRawData() {
-        return rawData;
-    }
-
-    public void setRawData(byte[] rawData) {
-        this.rawData = rawData;
-    }
-
-    public ChattingMessage() {
-    }
-
-    public ChattingMessage(String fileName, byte[] rawData) {
-        this.fileName = fileName;
-        this.rawData = rawData;
-    }
-
-    public ChattingMessage(String fileName, byte[] rawData, String user) {
-        this.fileName = fileName;
-        this.rawData = rawData;
-        this.user = user;
-    }
-
-    public ChattingMessage(String message) {
-        this.message = message;
-    }
-
-    public String getMessage() {
-        return message;
-    }
-
-}
-```
-
-### Sender.java
-```java
-package chatting.kafka.producer;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.stereotype.Component;
-
-@Component
-public class Sender {
-    private static final Logger LOGGER = LoggerFactory.getLogger(Sender.class);
-
-    @Autowired
-    private KafkaTemplate<String, String> kafkaTemplate;
-
-    public void send(String topic, String data) {
-        LOGGER.info("sending data='{}' to topic='{}'", data, topic);
-        kafkaTemplate.send(topic, data);
-    }
-}
-```
-
-
-### Receiver.java
-```java
-package chatting.kafka.consumer;
-
-import chatting.ChattingMessage;
-import org.apache.kafka.clients.consumer.ConsumerRecord;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.kafka.annotation.KafkaListener;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.stereotype.Service;
-
-import java.util.Arrays;
-import java.util.concurrent.CountDownLatch;
-
-@Service
-public class Receiver {
-    private static final Logger LOGGER = LoggerFactory.getLogger(Receiver.class);
-
-    @Autowired
-    private SimpMessagingTemplate template;
-
-    @KafkaListener(topics = "${topic.boot}")
-    public void receive(ConsumerRecord<?, ?> consumerRecord) throws Exception {
-        LOGGER.info("received data='{}'", consumerRecord.toString());
-        String[] message = consumerRecord.value().toString().split("\\\\u0001");
-        LOGGER.info("message='{}'", Arrays.toString(message));
-        this.template.convertAndSend("/topic/chatting", new ChattingMessage(message[0], message[1]));
-    }
-}
-```
+# Additional Improvements
+* Login & Logout
+* Binary file transfer function
