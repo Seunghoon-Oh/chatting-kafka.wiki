@@ -10,7 +10,7 @@
 * The following image shows what happens when you make a request to a service.
 
 
-![Architecture ](http://postfiles2.naver.net/MjAxNzA2MzBfMjUx/MDAxNDk4ODAzNjQ3Nzky.wCsHuIqmNucj8HkFednyjYTXmvzQmFELjiNiocJywQcg.15ulcx8zNf_7HRXU9bYHAtOkqmj8mpUR8uBhq3YGs74g.PNG.jjiinn45/app2.PNG?type=w3 "Architecture ")
+![Architecture ](http://postfiles9.naver.net/MjAxNzA3MjZfMjg0/MDAxNTAxMDUxODMxMTU1.EDx49pwHRg6Urtd8wfLkX8RNJWzYBtFOBXHGbHYxVA4g.6rut2beS7ilE9UcUS2-gKO7UxIltehlua0xafNALhHwg.JPEG.jjiinn45/11.JPG?type=w3 "Architecture ")
 
 # Work Flow
 * The Websocket(STOMP message) is used between the web browser and the server in this application.
