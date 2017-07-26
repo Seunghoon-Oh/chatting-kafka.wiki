@@ -11,11 +11,12 @@ Below software are being used to run this application.
 
 # Architecture 
 * The following image shows what happens when you make a request to a service.
-
 ![Architecture ](http://postfiles9.naver.net/MjAxNzA3MjZfMjg0/MDAxNTAxMDUxODMxMTU1.EDx49pwHRg6Urtd8wfLkX8RNJWzYBtFOBXHGbHYxVA4g.6rut2beS7ilE9UcUS2-gKO7UxIltehlua0xafNALhHwg.JPEG.jjiinn45/11.JPG?type=w3 "Architecture ")
+<br />
 
 # WebSocket Communication
 ![WebSocket Communication](http://postfiles14.naver.net/MjAxNzA3MjZfMTMg/MDAxNTAxMDUyMzM0MzUx.Px_KJtk3jidntEW2T_4qDlKhfX4LkA5UnYNYzH2LCMcg.ch3bP16zv9c7WGPVP674kBSJzPGKcB7iDh3YLfXxj50g.JPEG.jjiinn45/12.JPG?type=w3 "WebSocket Communication")
+<br />
 
 # Work Flow
 * The Websocket(STOMP message) is used between the web browser and the server in this application.
@@ -24,16 +25,19 @@ Below software are being used to run this application.
 2. When the server receives the STOMP message, it puts it in the kafka broker topic via the kafka producer.
 3. kafka Consumer pulls a new message into the topic, and send it through websocket.
 4. User B receive messages coming via websocket.
-
+<br />
 
 # WebSocket Protocol
 WebSocket is a protocol which communicates between browser and web server. WebSocket works over TCP protocol. It opens a socket connection between browser and web server and start communication. WebSocket embeds sub protocol easily. In this application we are using STOMP over WebSocket.
+<br />
 
 # SockJS
 SockJS is a java script library which provides websocket like object for browsers. SockJS provides cross browser compatibility and supports STOMP protocol to communicate with any message broker. SockJS works in the way that we need to provide URL to connect with message broker and then get the stomp client to communicate.
+<br />
 
 # STOMP Protocol
 STOMP is Streaming Text Oriented Messaging Protocol. A STOMP client communicates to a message broker which supports STOMP protocol. STOMP uses different commands like connect, send, subscribe, disconnect etc to communicate.
+<br />
 
 # Message(STOMP)
 * The service will accept messages containing a name in a STOMP message whose body is a JSON object. If the message given is "Hi~ Bread!!, How are u?", then the message might look something like this:
