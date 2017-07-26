@@ -1,6 +1,6 @@
 # Requirements
 * Java 1.8 or later
-* Maven 3.0+
+* Maven 3.0
 * [Kafka 0.10.2](https://kafka.apache.org/0102/documentation.html)
 * [Zookeeper 3.4.10](http://zookeeper.apache.org/doc/r3.4.10)
 
