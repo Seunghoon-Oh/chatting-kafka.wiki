@@ -79,7 +79,6 @@ public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
 
 }
 ```
-<br />
 
 ## @EnableWebSocketMessageBroker Annottaion
 EnableWebSocketMessageBroker has been introduced in Spring Boot. EnableWebSocketMessageBroker annotation enables a configuration class to support WebSocket. This annotation supports message broker.
@@ -93,7 +92,7 @@ AbstractWebSocketMessageBrokerConfigurer has been introduced in Spring Boot. Thi
 MessageBrokerRegistry has been introduced in Spring Boot. This class helps to register message broker. We can enable simple broker for topic conventionally. 
 ```java
  config.enableSimpleBroker("/topic");
-    config.setApplicationDestinationPrefixes("/app");
+ config.setApplicationDestinationPrefixes("/app");
 ```
 In this application, we have enabled topic broker. And we need to define an application destination name using which browser and server will communicate over WebSocket. Here we have defined *app*
 <br />
@@ -103,11 +102,12 @@ StompEndpointRegistry has been introduced in Spring Boot. StompEndpointRegistry 
 ```java
   registry.addEndpoint("/chatting").setAllowedOrigins("*").withSockJS();
 ```
-StompEndpointRegistry adds end point for STOMP communication. And enables SockJS. In this way STOMP client will send the message via the URL **/app/chatting**
+StompEndpointRegistry adds end point for STOMP communication. And enables SockJS. In this way STOMP client will send the message via the URL */app/chatting*
 <br />
 
 # Controller class for WebSocket Comunication
 In this Spring Boot controller class, there is two method. One is *sendMessage()* which used to send message from kafka producer to kafka coonsumer and another method is *sendFile()* which used to send file message.
+
 **ChattingController.java**
 ```java
 package chatting;
@@ -139,18 +139,18 @@ public class ChattingController {
     }
 }
 ```
-<br />
 
-# @MessageMapping Annotation
+## @MessageMapping Annotation
 @MessageMapping annotation has been introduced in Spring Boot. The method annotated with @MessageMapping works for WebSocket protocol communication. This defines the URL mapping.
 <br />
 
-# @SendTo Annotation
+## @SendTo Annotation
 @SendTo has been introduced in Spring Boot. Once the request has reached to server over WebSocket, a calculation or any business logic is performed on the data and result is prepared. Now we need the URL pattern where the result will be sent and for this task @SendTo comes into picture. @SendTo defines a URL pattern to send result.
 <br />
 
 # Web Application Initializer Class
 Find the web application initializer class.
+
 **Application.java**
 ```java
 package chatting;
@@ -165,11 +165,11 @@ public class Application {
     }
 }
 ```
-<br />
 
 # Value Object to Communicate with JSON Data
 Find the class to get JSON data from request. 
-** ChattingMessage.java**
+
+**ChattingMessage.java**
 ```java
 package chatting;
 
@@ -244,10 +244,10 @@ public class ChattingMessage {
     }
 }
 ```
-<br />
 
 # An Interactive UI using WebSocket Communication
-UI is using two JS library sockjs.js and stomp.js. 
+UI is using two JS library sockjs.js and stomp.js.
+
 **index.html**
 ```html
 <!DOCTYPE html>
@@ -461,7 +461,6 @@ function showMessage2(user, fileName, rawData) {
   }
 }
 ```
-<br />
 
 # Additional Improvements
 * Login & Logout
