@@ -52,7 +52,7 @@ STOMP is Streaming Text Oriented Messaging Protocol. A STOMP client communicates
 
 # Java Configuration to Support Spring Boot WebSocket
 This Application using one configuration class for WebSocket configuration.
-**WebSocketConfig.java**
+*WebSocketConfig.java*
 ```java
 package chatting;
 
