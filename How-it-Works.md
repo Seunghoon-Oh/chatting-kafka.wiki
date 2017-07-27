@@ -103,7 +103,7 @@ StompEndpointRegistry has been introduced in Spring Boot. StompEndpointRegistry 
   registry.addEndpoint("/chatting").setAllowedOrigins("*").withSockJS();
 ```
 StompEndpointRegistry adds end point for STOMP communication. And enables SockJS. In this way STOMP client will send the message via the URL */app/chatting*
-<br />
+<br /><br />
 
 # Controller class for WebSocket Comunication
 In this Spring Boot controller class, there is two method. One is *sendMessage()* which used to send message from kafka producer to kafka coonsumer and another method is *sendFile()* which used to send file message.
@@ -287,7 +287,7 @@ UI is using two JS library sockjs.js and stomp.js.
 </body>
 </html>
 ```
-
+<br />
 **index.js**
 ```javascript
 var user;
@@ -463,5 +463,6 @@ function showMessage2(user, fileName, rawData) {
 ```
 
 # Additional Improvements
+* Sign Up
 * Login & Logout
 * Binary file transfer function
