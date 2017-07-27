@@ -77,7 +77,6 @@ public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/chatting").setAllowedOrigins("*").withSockJS();
     }
-
 }
 ```
 
@@ -350,13 +349,17 @@ UI is using two JS library sockjs.js and stomp.js.
 
 **index.js**
 ```javascript
+
 var user;
 $(function(){
+  // Temporary code for demo
   user = prompt("Please enter your name.", "steve");
 
   if(user != "steve" && user != "bread"){
- alert(user + " is an unauthorized user!!");
- window.close();
+   alert(user + " is an unauthorized user!!");
+   window.close();
+  }else if(user == null) {
+    window.close();
   }else{
    alert(user + "!! Wellcome!!");
   }
@@ -371,7 +374,7 @@ $(window).load(function() {
 });
 
 $( window ).ready(function() {
-  setInfo();
+  setInfo();  // Temporary code for demo
   connect();
 });
 
@@ -385,6 +388,11 @@ var friendInfo;
 var stompClient = null;
 
 function setInfo() {
+ if(user != "steve" && user != "bread"){
+   alert(user + " is an unauthorized user!!");
+   window.close();
+   }
+
   if(user == "steve"){
     friendInfo = info[0].split('|');
     userInfo = info[1].split('|');
@@ -406,8 +414,10 @@ function updateScrollbar() {
 
 function setDate(){
   d = new Date()
+//  if (m != d.getMinutes()) {
     m = d.getMinutes();
     $('<div class="timestamp">' + d.getHours() + ':' + m + '</div>').appendTo($('.message:last'));
+//  }
 }
 
 function insertMessage() {
@@ -415,7 +425,6 @@ function insertMessage() {
   if ($.trim(msg) == '') {
     return false;
   }
-  console.log("data",JSON.stringify({ 'message': msg, 'user': userInfo[0] }))
   stompClient.send("/app/message", {}, JSON.stringify({ 'message': msg, 'user': userInfo[0] }));
   $('.message-input').val(null);
 }
@@ -450,20 +459,19 @@ function sub(){
     reader.readAsBinaryString(file);
   }
 }
-
+// Creating and connecting WebSocket
 function connect() {
   var socket = new SockJS('/chatting');
   stompClient = Stomp.over(socket);
   stompClient.connect({}, function (frame) {
-      stompClient.subscribe('/topic/chatting', function (greeting) {
-          console.log(greeting);
-          var data = JSON.parse(greeting.body);
+      stompClient.subscribe('/topic/chatting', function (contents) {
+          var data = JSON.parse(contents.body);
           console.log(data);
           if(data.message != null){
             showMessage(data.user, data.message);
           } else {
             localStorage.setItem(data.fileName, data.rawData);
-            showMessage2(data.user, data.fileName, data.rawData);
+            showFileMessage(data.user, data.fileName, data.rawData);
           }
        });
   });
@@ -502,7 +510,7 @@ function showMessage(user, message) {
   }
 }
 
-function showMessage2(user, fileName, rawData) {
+function showFileMessage(user, fileName, rawData) {
   if(user == userInfo[0]){
     $('<div class="message message-personal">' + fileName + '&nbsp;&nbsp;<img src="img/download.png" height="15px" width="15px" onclick="return saveFile(\''+fileName+'\')"/></div>').appendTo($('.mCSB_container')).addClass('new');
     setDate();
