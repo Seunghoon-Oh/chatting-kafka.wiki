@@ -81,15 +81,15 @@ public class WebSocketConfig extends AbstractWebSocketMessageBrokerConfigurer {
 ```
 <br />
 
-# @EnableWebSocketMessageBroker Annottaion
+## @EnableWebSocketMessageBroker Annottaion
 EnableWebSocketMessageBroker has been introduced in Spring Boot. EnableWebSocketMessageBroker annotation enables a configuration class to support WebSocket. This annotation supports message broker.
 <br />
 
-# AbstractWebSocketMessageBrokerConfigurer
+## AbstractWebSocketMessageBrokerConfigurer
 AbstractWebSocketMessageBrokerConfigurer has been introduced in Spring Boot. This class is extended by WebSocket Configuration class. We need to implement two methods of this class configureMessageBroker() and registerStompEndpoints().
 <br />
 
-# MessageBrokerRegistry
+## MessageBrokerRegistry
 MessageBrokerRegistry has been introduced in Spring Boot. This class helps to register message broker. We can enable simple broker for topic conventionally. 
 ```java
  config.enableSimpleBroker("/topic");
@@ -98,7 +98,7 @@ MessageBrokerRegistry has been introduced in Spring Boot. This class helps to re
 In this application, we have enabled topic broker. And we need to define an application destination name using which browser and server will communicate over WebSocket. Here we have defined *app*
 <br />
 
-# StompEndpointRegistry
+## StompEndpointRegistry
 StompEndpointRegistry has been introduced in Spring Boot. StompEndpointRegistry register an end point for the STOMP over WebSocket. Check the below code snippet.
 ```java
   registry.addEndpoint("/chatting").setAllowedOrigins("*").withSockJS();
