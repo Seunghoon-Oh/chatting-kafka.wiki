@@ -287,7 +287,8 @@ UI is using two JS library sockjs.js and stomp.js.
 </body>
 </html>
 ```
-<br />
+
+
 **index.js**
 ```javascript
 var user;
