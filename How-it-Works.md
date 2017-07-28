@@ -102,7 +102,7 @@ StompEndpointRegistry has been introduced in Spring Boot. StompEndpointRegistry 
 ```java
   registry.addEndpoint("/chatting").setAllowedOrigins("*").withSockJS();
 ```
-StompEndpointRegistry adds end point for STOMP communication. And enables SockJS. In this way STOMP client will send the message via the URL */app/chatting*
+StompEndpointRegistry adds end point for STOMP communication. And enables SockJS. In this way STOMP client will send the message via the URL */topic/chatting*
 <br /><br />
 
 # Controller class for WebSocket Comunication
@@ -134,7 +134,6 @@ public class ChattingController {
     @MessageMapping("/file")
     @SendTo("/topic/chatting")
     public ChattingMessage sendFile(ChattingMessage message) throws Exception {
-        System.out.println(message.toString());
       return new ChattingMessage(message.getFileName(), message.getRawData(), message.getUser());
     }
 }
