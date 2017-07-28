@@ -19,12 +19,12 @@ Below software are being used to run this application.
 <br />
 
 # Work Flow
-* The Websocket(STOMP message) is used between the web browser and the server in this application.
+* The WebSocket(STOMP message) is used between the web browser and the server in this application.
 * The server uses the kafka message queue.
 1. When user A input a message through a web browser and transmits it as a STOMP message to the server.
 2. When the server receives the STOMP message, it puts it in the kafka broker topic via the kafka producer.
-3. kafka Consumer pulls a new message into the topic, and send it through websocket.
-4. User B receive messages coming via websocket.
+3. kafka Consumer pulls a new message into the topic, and send it through WebSocket.
+4. User B receive coming messages via WebSocket.
 <br />
 
 # WebSocket Protocol
